@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book premium salon services online. Experience luxury haircutting, coloring, styling, and treatments at Aura Hair Salon.">
+  <title>Aura Hair Salon | Premium Hair Styling & Treatment</title>
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Premium Header & Navigation -->
+  <header id="header">
+    <div class="container navbar">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-scissors"></i> AURA<span>.</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" class="active" id="nav-home">Home</a></li>
+        <li><a href="#services" id="nav-services">Services</a></li>
+        <li><a href="#stylists" id="nav-stylists">Stylists</a></li>
+        <li><a href="#tracker" id="nav-tracker">Track Booking</a></li>
+        <li><a href="/admin.html" target="_blank" style="color: var(--primary); font-weight: 600;"><i class="fa-solid fa-gauge-high"></i> Admin</a></li>
+        <li><button class="btn-book-nav" id="btn-book-now">Book Now</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-subtitle">The Art of Hair</span>
+        <h1>Where Style Meets <span>Sophistication</span></h1>
+        <p class="hero-desc">Experience luxury salon services tailored to your individual aesthetic. Our master stylists blend classic techniques with modern trends to bring your hair vision to life.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" id="btn-hero-book">Book Appointment</button>
+          <a href="#services" class="btn-secondary">Explore Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Catalog Section -->
+  <section class="services-catalog" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Our Menu</span>
+        <h2 class="section-title">Exceptional <span>Services</span></h2>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div class="catalog-filter" id="catalog-filters">
+        <button class="filter-btn active" data-category="all">All Services</button>
+        <button class="filter-btn" data-category="Haircuts">Haircuts & Fades</button>
+        <button class="filter-btn" data-category="Styling">Styling & Updos</button>
+        <button class="filter-btn" data-category="Coloring">Coloring & Balayage</button>
+        <button class="filter-btn" data-category="Treatments">Treatments</button>
+      </div>
+
+      <!-- Services Grid (JS Populated) -->
+      <div class="services-grid" id="services-grid">
+        <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">
+          <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i>
+          <p style="margin-top: 10px;">Refining service selection...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Master Stylists Section -->
+  <section class="stylists-section" id="stylists">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">The Team</span>
+        <h2 class="section-title">Meet Our <span>Artistic Creators</span></h2>
+      </div>
+
+      <!-- Stylists Grid (JS Populated) -->
+      <div class="stylist-grid" id="stylists-grid">
+        <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">
+          <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i>
+          <p style="margin-top: 10px;">Gathering credentials...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Tracker Section -->
+  <section class="booking-tracker" id="tracker">
+    <div class="container">
+      <div class="tracker-box">
+        <h2 class="tracker-title">Track Your Appointment</h2>
+        <p class="tracker-desc">Enter your booking confirmation reference code to check status, rescheduling, or details.</p>
+        
+        <div class="tracker-form">
+          <input type="text" class="tracker-input" id="tracker-code-input" placeholder="e.g., AURA-1234" autocomplete="off">
+          <button class="btn-track" id="btn-submit-track">Check Status</button>
+        </div>
+
+        <!-- Tracking Results (JS Controlled) -->
+        <div class="tracker-result" id="tracker-result">
+          <div class="result-card">
+            <div class="result-header">
+              <div class="result-code" id="result-code">AURA-0000</div>
+              <div class="status-badge pending" id="result-status">Pending</div>
+            </div>
+            <div class="result-details">
+              <div class="detail-item">
+                <span>Client Name</span>
+                <p id="result-name">Jane Doe</p>
+              </div>
+              <div class="detail-item">
+                <span>Stylist</span>
+                <p id="result-stylist">Alexander Wright</p>
+              </div>
+              <div class="detail-item">
+                <span>Date</span>
+                <p id="result-date">2026-07-15</p>
+              </div>
+              <div class="detail-item">
+                <span>Time Slot</span>
+                <p id="result-time">10:30 AM</p>
+              </div>
+              <div class="detail-item">
+                <span>Price Details</span>
+                <p id="result-price" style="color: var(--primary); font-weight: 600;">$0.00</p>
+              </div>
+              <div class="detail-item">
+                <span>Duration</span>
+                <p id="result-duration">0 mins</p>
+              </div>
+              <div class="result-services">
+                <span>Selected Services</span>
+                <p id="result-services-list">Classic Haircut, Blowout & Style</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Booking Wizard Modal -->
+  <div class="modal-overlay" id="booking-modal">
+    <div class="modal-container">
+      <button class="modal-close" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+      
+      <!-- Wizard Header Progress -->
+      <div class="wizard-header">
+        <h3 class="wizard-title">Book an Appointment</h3>
+        <div class="wizard-progress">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          
+          <div class="progress-step active" data-step="1">
+            <div class="step-num">1</div>
+            <span class="step-label">Services</span>
+          </div>
+          <div class="progress-step" data-step="2">
+            <div class="step-num">2</div>
+            <span class="step-label">Stylist</span>
+          </div>
+          <div class="progress-step" data-step="3">
+            <div class="step-num">3</div>
+            <span class="step-label">Schedule</span>
+          </div>
+          <div class="progress-step" data-step="4">
+            <div class="step-num">4</div>
+            <span class="step-label">Details</span>
+          </div>
+          <div class="progress-step" data-step="5">
+            <div class="step-num">5</div>
+            <span class="step-label">Confirm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wizard Main Frame -->
+      <div class="wizard-body">
+        
+        <!-- Interactive Step Panes -->
+        <div class="wizard-pane-container">
+          
+          <!-- Step 1: Select Services -->
+          <div class="wizard-pane active" data-pane="1">
+            <div class="input-label" style="margin-bottom: 20px;">Select Salon Services (Multi-Select Allowed)</div>
+            <div class="services-select-list" id="wizard-services-list">
+              <!-- JS Populated -->
+            </div>
+          </div>
+
+          <!-- Step 2: Select Stylist -->
+          <div class="wizard-pane" data-pane="2">
+            <div class="input-label" style="margin-bottom: 20px;">Select Your Preferred Stylist</div>
+            <div class="stylist-select-grid" id="wizard-stylists-list">
+              <!-- JS Populated -->
+            </div>
+          </div>
+
+          <!-- Step 3: Date & Time Picker -->
+          <div class="wizard-pane" data-pane="3">
+            <div class="date-time-container">
+              <div class="calendar-wrapper">
+                <label class="input-label" for="booking-date">Choose Booking Date</label>
+                <input type="date" class="datepicker-custom" id="booking-date">
+              </div>
+              <div class="slots-wrapper">
+                <span class="input-label">Available Time Slots</span>
+                <div class="slots-grid-container">
+                  <div class="slots-grid" id="wizard-slots-grid">
+                    <div class="no-slots-message">Please select a date and stylist first.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Personal Form -->
+          <div class="wizard-pane" data-pane="4">
+            <div class="input-label" style="margin-bottom: 20px;">Verify Contact Credentials</div>
+            <form class="booking-form" id="booking-contact-form" onsubmit="event.preventDefault();">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="input-label" for="client-name">Full Name</label>
+                  <input type="text" id="client-name" class="form-input" placeholder="e.g., Jane Doe" required>
+                </div>
+                <div class="form-group">
+                  <label class="input-label" for="client-phone">Phone Number</label>
+                  <input type="tel" id="client-phone" class="form-input" placeholder="e.g., (555) 019-2834" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="input-label" for="client-email">Email Address</label>
+                <input type="email" id="client-email" class="form-input" placeholder="e.g., jane.doe@example.com" required>
+              </div>
+              <div class="form-group">
+                <label class="input-label" for="client-notes">Special Requests / Hair History Notes</label>
+                <textarea id="client-notes" class="form-input form-textarea" placeholder="Describe any allergies, preferences, or hair conditions..."></textarea>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 5: Success & Booking Code -->
+          <div class="wizard-pane" data-pane="5">
+            <div class="success-pane">
+              <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+              <h3 class="success-title">Appointment Requested!</h3>
+              <p class="success-desc">We have registered your request. Your booking code is below. Please save it to track confirmation status.</p>
+              
+              <div class="receipt-code-box">
+                <div class="receipt-code-label">Booking Reference Code</div>
+                <div class="receipt-code" id="receipt-code">AURA-XXXX</div>
+              </div>
+              
+              <p style="font-size: 0.85rem; color: var(--text-muted);">A confirmation summary will be emailed shortly once the stylist approves.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Realtime Price Tally Panel (Not shown in Step 5) -->
+        <div class="wizard-sidebar" id="wizard-sidebar">
+          <div>
+            <h4 class="summary-title">Summary</h4>
+            <ul class="summary-items">
+              <li class="summary-item">
+                <span>Stylist:</span>
+                <span id="summary-stylist">Select Stylist</span>
+              </li>
+              <li class="summary-item">
+                <span>Date:</span>
+                <span id="summary-date">Select Date</span>
+              </li>
+              <li class="summary-item">
+                <span>Time:</span>
+                <span id="summary-time">Select Time</span>
+              </li>
+              <li class="summary-item" style="flex-direction: column; gap: 8px;">
+                <span>Services Selected:</span>
+                <ul class="summary-services-list" id="summary-services-list">
+                  <li style="list-style:none; padding:0; margin:0; font-style:italic;">None</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="summary-total">
+            <div class="total-row">
+              <span>Total Duration:</span>
+              <span id="summary-duration">0 mins</span>
+            </div>
+            <div class="total-row">
+              <span>Total Cost:</span>
+              <span class="total-price" id="summary-price">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Wizard Controls Footer -->
+      <div class="wizard-footer" id="wizard-footer">
+        <button class="btn-wizard-back" id="btn-wizard-back" disabled>Back</button>
+        <button class="btn-wizard-next" id="btn-wizard-next">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <i class="fa-solid fa-scissors"></i> AURA<span>.</span>
+        </div>
+        <p>A high-end, luxury hair care salon focusing on bespoke cuts, creative hair coloring, organic treatments, and a premium customer service experience.</p>
+        <p><i class="fa-solid fa-location-dot" style="color:var(--primary); margin-right:8px;"></i> 742 Gold Coast Avenue, Suite 100</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Navigation</h3>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services Menu</a></li>
+          <li><a href="#stylists">Stylists Team</a></li>
+          <li><a href="#tracker">Track Reservation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Operating Hours</h3>
+        <ul class="footer-hours-list">
+          <li><span>Monday - Friday</span> <span>9:00 AM - 6:00 PM</span></li>
+          <li><span>Saturday</span> <span>9:00 AM - 5:00 PM</span></li>
+          <li><span>Sunday</span> <span>Closed</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Aura Hair Salon. Designed for Visual Excellence.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span class="toast-message" id="toast-message">Booking updated successfully.</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/app.js"></script>
+</body>
+</html>
